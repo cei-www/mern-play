@@ -187,7 +187,7 @@ Visual quality cannot be checked automatically.
 
 ## Module `unit`: Unit testing (3 h)
 
-> **Written in full** (20 steps, ids A.1 to D.2). Differences from the plan below: step ids are letters (Part A A.1-A.3, Part B B.1-B.5, Checkpoint 1 is B.6, Part C C.1-C.4, Checkpoint 2 is C.5, Part D D.1-D.2); the server code is plain functions (no zod) in ESM; there is no wipe, the project starts with an empty `tests/` folder and the lessons use `data-position="end"` snippets; `.test.js` files run in Node and `.test.jsx` files in jsdom (two Vitest projects); the finished tests are `course/solution/unit/tests` and the lessons take their snippets from the zones in them. Mutation checks put a bug into a COPY of the project (`mutants` with `file`, `find`, `replace`, optional `tests`) and run the learner's tests; the final check also needs a coverage threshold.
+> **Written in full** (16 steps, ids A.1 to D.2). Differences from the plan below: step ids are letters (Part A A.1-A.3, Part B B.1-B.5, Checkpoint 1 is B.6, Part C C.1-C.4, Checkpoint 2 is C.5, Part D D.1-D.2); the server code is plain functions (no zod) in ESM; there is no wipe, the project starts with an empty `tests/` folder and the lessons use `data-position="end"` snippets; `.test.js` files run in Node and `.test.jsx` files in jsdom (two Vitest projects); the finished tests are `course/solution/unit/tests` and the lessons take their snippets from the zones in them. Mutation checks put a bug into a COPY of the project (`mutants` with `file`, `find`, `replace`, optional `tests`) and run the learner's tests; the final check also needs a coverage threshold.
 
 Clean reference source under `src/`; the learner writes only tests.
 

@@ -40,7 +40,7 @@ function createApp(pool) {
   app.post('/__control/mutant', (req, res) => {
     if (!isLoopback(req)) return res.status(404).json({ error: 'Not found' });
     const name = req.body?.name ?? null;
-    if (name !== null && !(name in MUTANTS)) return res.status(400).json({ error: `unknown mutant, use one of: ${Object.keys(MUTANTS).join(', ')}` });
+    if (name !== null && !Object.hasOwn(MUTANTS, name)) return res.status(400).json({ error: `unknown mutant, use one of: ${Object.keys(MUTANTS).join(', ')}` });
     mutant = name;
     res.json({ mutant });
   });
@@ -55,7 +55,10 @@ function createApp(pool) {
     const priority = body.priority === undefined ? 2 : body.priority;
     if (![1, 2, 3].includes(priority)) return { error: 'priority must be 1, 2 or 3' };
     const dueDate = body.due_date ?? null;
-    if (dueDate !== null && !/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) return { error: 'due_date must look like 2026-12-31' };
+    const dueDay = dueDate === null ? null : new Date(`${dueDate}T00:00:00Z`);
+    if (dueDate !== null && (!dueDay || Number.isNaN(dueDay.getTime()) || dueDay.toISOString().slice(0, 10) !== dueDate)) {
+      return { error: 'due_date must be a real date like 2026-12-31' };
+    }
     const groupId = body.group_id ?? null;
     if (groupId !== null && !Number.isInteger(groupId)) return { error: 'group_id must be a whole number' };
     return { value: { title, priority, dueDate, groupId } };
@@ -77,7 +80,7 @@ function createApp(pool) {
       where.push('t.group_id = ?');
       params.push(Number(groupId));
     }
-    if (sort !== undefined && !(sort in SORT_COLUMNS) && !is('unsafe-sort')) {
+    if (sort !== undefined && !Object.hasOwn(SORT_COLUMNS, sort) && !is('unsafe-sort')) {
       return res.status(400).json({ error: `sort must be one of: ${Object.keys(SORT_COLUMNS).join(', ')}` });
     }
     if (order !== 'asc' && order !== 'desc') return res.status(400).json({ error: 'order must be asc or desc' });
